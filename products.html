@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop | KhalilStore</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/pages.js" defer></script>
+</head>
+
+<body data-page="products">
+  <header class="site-header" id="siteHeader"></header>
+
+  <main class="section">
+    <div class="container">
+      <div class="page-head">
+        <h1>Shop</h1>
+        <p id="resultCount"></p>
+      </div>
+
+      <div class="toolbar">
+        <label class="search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="searchInput" placeholder="Search by name, e.g. iPhone" autocomplete="off" />
+        </label>
+        <div class="filters" id="filters"></div>
+      </div>
+
+      <div class="product-grid" id="productsGrid"></div>
+
+      <div class="empty-state" id="noResults" hidden>
+        <h2>No results</h2>
+        <p>We couldn't find any products matching your search.</p>
+        <button class="btn btn--ghost" id="clearFilters">Clear search &amp; filters</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+  <div class="toast" id="toast"></div>
+</body>
+</html>

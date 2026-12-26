@@ -1,0 +1,242 @@
+/* Home */
+
+function showHome() {
+  const featured = [1, 4, 5, 2].map(getProductById);
+  document.querySelector("#featuredGrid").innerHTML = featured.map(productCardHTML).join("");
+
+  document.querySelector("#categoryGrid").innerHTML = categories
+    .map((category) => {
+      const items = products.filter((product) => product.category === category);
+      return `
+        <a href="products.html?category=${category}" class="category-tile">
+          <img src="${items[0].image}" alt="${category}" class="product-img" />
+          <span class="category-tile__name">${category}</span>
+          <span class="category-tile__count">${items.length} products</span>
+        </a>`;
+    })
+    .join("");
+}
+
+// shop
+
+function showShop() {
+  const searchInput = document.querySelector("#searchInput");
+  const filters = document.querySelector("#filters");
+  let activeCategory = new URLSearchParams(location.search).get("category") || "All";
+
+  function render() {
+    const term = searchInput.value.trim().toLowerCase();
+    const list = products.filter((product) => {
+      const matchesCategory = activeCategory === "All" || product.category === activeCategory;
+      const matchesSearch = product.name.toLowerCase().includes(term);
+      return matchesCategory && matchesSearch;
+    });
+
+    filters.innerHTML = ["All", ...categories]
+      .map((category) => {
+        const active = category === activeCategory ? "is-active" : "";
+        return `<button class="chip ${active}" data-category="${category}">${category}</button>`;
+      })
+      .join("");
+
+    document.querySelector("#productsGrid").innerHTML = list.map(productCardHTML).join("");
+    document.querySelector("#resultCount").textContent = `${list.length} product${list.length === 1 ? "" : "s"}`;
+    document.querySelector("#noResults").hidden = list.length > 0;
+  }
+
+  searchInput.addEventListener("input", render);
+
+  filters.addEventListener("click", (event) => {
+    if (!event.target.dataset.category) return;
+    activeCategory = event.target.dataset.category;
+    render();
+  });
+
+  document.querySelector("#clearFilters").addEventListener("click", () => {
+    searchInput.value = "";
+    activeCategory = "All";
+    render();
+  });
+
+  render();
+}
+
+// product details
+
+function showProduct() {
+  const details = document.querySelector("#productDetails");
+  const id = Number(new URLSearchParams(location.search).get("id"));
+  const product = getProductById(id);
+
+  if (!product) {
+    document.querySelector("#relatedSection").hidden = true;
+    details.innerHTML = `
+      <div class="empty-state">
+        <h1>Product not found</h1>
+        <a href="products.html" class="btn btn--accent">Back to the shop</a>
+      </div>`;
+    return;
+  }
+
+  document.title = `${product.name} | KhalilStore`;
+
+  details.innerHTML = `
+    <a href="products.html" class="back-link">&larr; Back to shop</a>
+    <div class="details">
+      <img src="${product.image}" alt="${product.name}" class="product-img product-img--large" />
+
+      <div class="details__info">
+        <a href="products.html?category=${product.category}" class="card__category">${product.category}</a>
+        <h1>${product.name}</h1>
+        <p class="details__price">${formatPrice(product.price)}</p>
+        <p class="details__desc">${product.description}</p>
+
+        <h2 class="details__subtitle">Key specs</h2>
+        <ul class="specs">${product.specs.map((spec) => `<li>${spec}</li>`).join("")}</ul>
+
+        <div class="details__buy">
+          <div class="qty">
+            <button class="qty__btn" id="qtyMinus">−</button>
+            <span class="qty__value" id="qtyValue">1</span>
+            <button class="qty__btn" id="qtyPlus">+</button>
+          </div>
+          <button class="btn btn--accent btn--grow" id="addBtn">Add to cart</button>
+        </div>
+        <p class="details__note">Free shipping on orders over $${FREE_SHIPPING_FROM}</p>
+      </div>
+    </div>`;
+
+  let qty = 1;
+
+  function setQty(newQty) {
+    if (newQty < 1 || newQty > 10) return;
+    qty = newQty;
+    document.querySelector("#qtyValue").textContent = qty;
+  }
+
+  document.querySelector("#qtyMinus").addEventListener("click", () => setQty(qty - 1));
+  document.querySelector("#qtyPlus").addEventListener("click", () => setQty(qty + 1));
+  document.querySelector("#addBtn").addEventListener("click", () => {
+    addToCart(product.id, qty);
+    showToast(`${qty} × ${product.name} added to cart`);
+  });
+
+  const related = products
+    .filter((p) => p.category === product.category && p.id !== product.id)
+    .slice(0, 4);
+  document.querySelector("#relatedGrid").innerHTML = related.map(productCardHTML).join("");
+}
+
+// Cart
+
+function cartItemHTML(item) {
+  const product = getProductById(item.id);
+
+  return `
+    <li class="cart-item">
+      <a href="product.html?id=${product.id}">
+        <img src="${product.image}" alt="${product.name}" class="product-img" />
+      </a>
+
+      <div class="cart-item__info">
+        <a href="product.html?id=${product.id}" class="cart-item__name">${product.name}</a>
+        <span class="cart-item__unit">${formatPrice(product.price)} each</span>
+
+        <div class="qty qty--small">
+          <button class="qty__btn" data-action="decrease" data-id="${product.id}">−</button>
+          <span class="qty__value">${item.qty}</span>
+          <button class="qty__btn" data-action="increase" data-id="${product.id}">+</button>
+        </div>
+      </div>
+
+      <div class="cart-item__end">
+        <strong>${formatPrice(product.price * item.qty)}</strong>
+        <button class="icon-btn icon-btn--danger" data-action="remove" data-id="${product.id}">${icons.trash}</button>
+      </div>
+    </li>`;
+}
+
+function renderCart() {
+  const cartContent = document.querySelector("#cartContent");
+  const cart = getCart();
+
+  if (cart.length === 0) {
+    cartContent.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-state__icon">${icons.cart}</div>
+        <h2>Your cart is empty</h2>
+        <p>Looks like you haven't added anything yet.</p>
+        <a href="products.html" class="btn btn--accent">Start shopping</a>
+      </div>`;
+    return;
+  }
+
+  const { subtotal, shipping, total } = getCartTotals();
+  const shippingNote =
+    shipping > 0
+      ? `<p class="summary__note">Add ${formatPrice(FREE_SHIPPING_FROM - subtotal)} more for free shipping.</p>`
+      : "";
+
+  cartContent.innerHTML = `
+    <div class="cart-layout">
+      <ul class="cart-list">${cart.map(cartItemHTML).join("")}</ul>
+
+      <aside class="summary">
+        <h2>Order summary</h2>
+        <div class="summary__row"><span>Subtotal</span><span>${formatPrice(subtotal)}</span></div>
+        <div class="summary__row"><span>Shipping</span><span>${shipping === 0 ? "Free" : formatPrice(shipping)}</span></div>
+        ${shippingNote}
+        <div class="summary__row summary__total"><span>Total</span><span>${formatPrice(total)}</span></div>
+        <button class="btn btn--accent btn--full" data-action="checkout">Checkout</button>
+        <button class="btn btn--ghost btn--full" data-action="clear">Clear cart</button>
+      </aside>
+    </div>`;
+}
+
+function showCart() {
+  document.querySelector("#cartContent").addEventListener("click", (event) => {
+    const button = event.target.closest("[data-action]");
+    if (!button) return;
+
+    const id = Number(button.dataset.id);
+    const action = button.dataset.action;
+
+    if (action === "increase") changeQty(id, 1);
+    if (action === "decrease") changeQty(id, -1);
+    if (action === "remove") {
+      removeFromCart(id);
+      showToast(`${getProductById(id).name} removed`);
+    }
+    if (action === "clear") {
+      saveCart([]);
+      showToast("Cart cleared");
+    }
+    if (action === "checkout") showToast("Checkout is not available in this demo");
+
+    renderCart();
+  });
+
+  renderCart();
+}
+
+
+// Contact
+function showContact() {
+  const form = document.querySelector("#contactForm");
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = document.querySelector("#name").value;
+    document.querySelector("#formSuccess").textContent =
+      `Thanks, ${name}! This is a demo store, so your message was not really sent.`;
+    form.reset();
+  });
+}
+
+// Run the function of the current page 
+
+if (page === "home") showHome();
+if (page === "products") showShop();
+if (page === "product") showProduct();
+if (page === "cart") showCart();
+if (page === "contact") showContact();

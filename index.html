@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KhalilStore | Phones, Tablets &amp; Accessories</title>
+  <meta name="description" content="KhalilStore is a mobile store that sells new phones, tablets, smartwatches and accessories." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/pages.js" defer></script>
+</head>
+
+<body data-page="home">
+  <header class="site-header" id="siteHeader"></header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero__inner">
+        <div>
+          <span class="eyebrow">New season · Up to 20% off</span>
+          <h1>The phone you want, <mark>at a price you'll like.</mark></h1>
+          <p>Phones, tablets, smartwatches and accessories with free shipping on orders over $100 and a 1-year warranty.</p>
+          <div class="hero__actions">
+            <a href="products.html" class="btn btn--accent">Shop now</a>
+            <a href="products.html?category=Phones" class="btn btn--ghost">See phones</a>
+          </div>
+        </div>
+
+        <img src="images/galaxy-s26.webp" alt="Samsung Galaxy S26" class="hero__img" />
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section__head">
+          <h2>Shop by category</h2>
+        </div>
+        <div class="category-grid" id="categoryGrid"></div>
+      </div>
+    </section>
+
+    <section class="section section--tinted">
+      <div class="container">
+        <div class="section__head">
+          <h2>Featured products</h2>
+          <a href="products.html" class="link-arrow">View all &rarr;</a>
+        </div>
+        <div class="product-grid" id="featuredGrid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container perks">
+        <div class="perk">
+          <strong>Free shipping</strong>
+          <p>On every order over $100.</p>
+        </div>
+        <div class="perk">
+          <strong>1-year warranty</strong>
+          <p>On all phones, tablets and watches.</p>
+        </div>
+        <div class="perk">
+          <strong>14-day returns</strong>
+          <p>Changed your mind? Send it back.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="banner">
+          <div>
+            <h2>Not sure which phone to choose?</h2>
+            <p>Send us a message and we'll help you pick.</p>
+          </div>
+          <a href="contact.html" class="btn btn--accent">Contact us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="siteFooter"></footer>
+  <div class="toast" id="toast"></div>
+</body>
+</html>
