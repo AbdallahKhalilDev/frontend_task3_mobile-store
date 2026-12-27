@@ -1,6 +1,6 @@
-const categories = ["Phones", "Tablets", "Watches", "Accessories"];
+export const categories = ["Phones", "Tablets", "Watches", "Accessories"];
 
-const products = [
+export const products = [
   {
     id: 1,
     name: "iPhone 18 pro max",
@@ -123,6 +123,6 @@ const products = [
   },
 ];
 
-function getProductById(id) {
+export function getProductById(id) {
   return products.find((product) => product.id === id);
 }

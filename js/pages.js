@@ -1,3 +1,15 @@
+import { categories, products, getProductById } from "./data.js";
+import {
+  FREE_SHIPPING_FROM,
+  getCart,
+  saveCart,
+  addToCart,
+  changeQty,
+  removeFromCart,
+  getCartTotals,
+} from "./cart.js";
+import { icons, page, formatPrice, productCardHTML, showToast } from "./ui.js";
+
 /* Home */
 
 function showHome() {

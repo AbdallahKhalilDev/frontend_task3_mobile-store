@@ -1,4 +1,7 @@
-const icons = {
+import { categories, getProductById } from "./data.js";
+import { addToCart, updateCartBadge } from "./cart.js";
+
+export const icons = {
   cart: '<svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>',
   menu: '<svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>',
   close: '<svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>',
@@ -6,9 +9,9 @@ const icons = {
   check: '<svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>',
 };
 
-const page = document.body.dataset.page;
+export const page = document.body.dataset.page;
 
-function formatPrice(amount) {
+export function formatPrice(amount) {
   return amount.toLocaleString("en-US", { style: "currency", currency: "USD" });
 }
 
@@ -73,16 +76,9 @@ function renderFooter() {
     <p class="footer__copy">&copy; ${new Date().getFullYear()} KhalilStore. Demo store for learning, not a real shop.</p>`;
 }
 
-function updateCartBadge() {
-  const badge = document.querySelector("#cartBadge");
-  const count = getCartCount();
-  badge.textContent = count;
-  badge.hidden = count === 0;
-}
-
 // Product card
 
-function productCardHTML(product) {
+export function productCardHTML(product) {
   const badge = product.badge ? `<span class="badge">${product.badge}</span>` : "";
 
   return `
@@ -113,7 +109,7 @@ document.addEventListener("click", (event) => {
 
 let toastTimer;
 
-function showToast(message) {
+export function showToast(message) {
   const toast = document.querySelector("#toast");
   toast.innerHTML = icons.check + message;
   toast.classList.add("is-visible");
