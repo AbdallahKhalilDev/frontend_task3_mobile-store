@@ -1,4 +1,4 @@
-import { categories, products, getProductById } from "./data.js";
+import { categories, products, getProductById, loadProducts } from "./data.js";
 import {
   FREE_SHIPPING_FROM,
   getCart,
@@ -7,6 +7,7 @@ import {
   changeQty,
   removeFromCart,
   getCartTotals,
+  updateCartBadge,
 } from "./cart.js";
 import { icons, page, formatPrice, productCardHTML, showToast } from "./ui.js";
 
@@ -247,8 +248,16 @@ function showContact() {
 
 // Run the function of the current page 
 
-if (page === "home") showHome();
-if (page === "products") showShop();
-if (page === "product") showProduct();
-if (page === "cart") showCart();
-if (page === "contact") showContact();
+async function start() {
+  if (page === "contact") showContact();
+
+  await loadProducts();
+  updateCartBadge();
+
+  if (page === "home") showHome();
+  if (page === "products") showShop();
+  if (page === "product") showProduct();
+  if (page === "cart") showCart();
+}
+
+start();
