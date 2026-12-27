@@ -82,7 +82,6 @@ function showProduct() {
   const product = getProductById(id);
 
   if (!product) {
-    document.querySelector("#relatedSection").hidden = true;
     details.innerHTML = `
       <div class="empty-state">
         <h1>Product not found</h1>
@@ -138,6 +137,7 @@ function showProduct() {
     .filter((p) => p.category === product.category && p.id !== product.id)
     .slice(0, 4);
   document.querySelector("#relatedGrid").innerHTML = related.map(productCardHTML).join("");
+  document.querySelector("#relatedSection").hidden = false;
 }
 
 // Cart
