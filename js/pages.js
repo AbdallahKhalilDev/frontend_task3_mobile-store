@@ -35,6 +35,7 @@ function showHome() {
 function showShop() {
   const searchInput = document.querySelector("#searchInput");
   const filters = document.querySelector("#filters");
+  const sortSelect = document.querySelector("#sortSelect");
   let activeCategory = new URLSearchParams(location.search).get("category") || "All";
 
   function render() {
@@ -44,6 +45,9 @@ function showShop() {
       const matchesSearch = product.name.toLowerCase().includes(term);
       return matchesCategory && matchesSearch;
     });
+
+    if (sortSelect.value === "low") list.sort((a, b) => a.price - b.price);
+    if (sortSelect.value === "high") list.sort((a, b) => b.price - a.price);
 
     filters.innerHTML = ["All", ...categories]
       .map((category) => {
@@ -58,6 +62,7 @@ function showShop() {
   }
 
   searchInput.addEventListener("input", render);
+  sortSelect.addEventListener("change", render);
 
   filters.addEventListener("click", (event) => {
     if (!event.target.dataset.category) return;
@@ -67,6 +72,7 @@ function showShop() {
 
   document.querySelector("#clearFilters").addEventListener("click", () => {
     searchInput.value = "";
+    sortSelect.value = "";
     activeCategory = "All";
     render();
   });

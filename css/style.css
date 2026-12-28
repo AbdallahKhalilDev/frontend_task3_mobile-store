@@ -545,6 +545,19 @@ svg {
   color: #fff;
 }
 
+.sort {
+  padding: 0.75rem 0.9rem;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.sort:focus {
+  outline: none;
+  border-color: var(--ink);
+}
+
 /* Loading spinner */
 .loader {
   grid-column: 1 / -1; 
@@ -948,7 +961,7 @@ svg {
   }
 
   .toolbar {
-    flex-direction: row;
+    flex-flow: row wrap;
     align-items: center;
   }
 
