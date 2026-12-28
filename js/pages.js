@@ -246,12 +246,36 @@ function showContact() {
   });
 }
 
+// Loading error
+
+function showLoadError() {
+  document.querySelectorAll(".loader").forEach((loader) => {
+    loader.outerHTML = `
+      <div class="empty-state">
+        <h2>Couldn't load the products</h2>
+        <p>Check your connection and try again.</p>
+        <button class="btn btn--accent" data-retry>Try again</button>
+      </div>`;
+  });
+
+  document.querySelectorAll("[data-retry]").forEach((button) => {
+    button.addEventListener("click", () => location.reload());
+  });
+}
+
 // Run the function of the current page 
 
 async function start() {
   if (page === "contact") showContact();
 
-  await loadProducts();
+  try {
+    await loadProducts();
+  } catch (error) {
+    console.error(error);
+    showLoadError();
+    return;
+  }
+
   updateCartBadge();
 
   if (page === "home") showHome();

@@ -568,6 +568,7 @@ svg {
 
 /* Empty states (no results / empty cart / not found) */
 .empty-state {
+  grid-column: 1 / -1;
   text-align: center;
   padding: 3rem 1rem;
   display: flex;
