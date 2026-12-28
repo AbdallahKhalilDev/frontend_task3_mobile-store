@@ -9,7 +9,8 @@ import {
   getCartTotals,
   updateCartBadge,
 } from "./cart.js";
-import { icons, page, formatPrice, productCardHTML, showToast } from "./ui.js";
+import { updateWishlistBadge } from "./wishlist.js";
+import { icons, page, formatPrice, productCardHTML, heartButtonHTML, showToast } from "./ui.js";
 
 /* Home */
 
@@ -119,6 +120,7 @@ function showProduct() {
             <button class="qty__btn" id="qtyPlus">+</button>
           </div>
           <button class="btn btn--accent btn--grow" id="addBtn">Add to cart</button>
+          ${heartButtonHTML(product.id)}
         </div>
         <p class="details__note">Free shipping on orders over $${FREE_SHIPPING_FROM}</p>
       </div>
@@ -283,6 +285,7 @@ async function start() {
   }
 
   updateCartBadge();
+  updateWishlistBadge();
 
   if (page === "home") showHome();
   if (page === "products") showShop();

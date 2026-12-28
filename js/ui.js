@@ -1,8 +1,10 @@
 import { categories, getProductById } from "./data.js";
 import { addToCart, updateCartBadge } from "./cart.js";
+import { isInWishlist, toggleWishlist, updateWishlistBadge } from "./wishlist.js";
 
 export const icons = {
   cart: '<svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>',
+  heart: '<svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>',
   menu: '<svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>',
   close: '<svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>',
   trash: '<svg viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
@@ -31,6 +33,10 @@ function renderHeader() {
       </nav>
 
       <div class="header__actions">
+        <a href="wishlist.html" class="icon-btn ${page === "wishlist" ? "is-active" : ""}">
+          ${icons.heart}
+          <span class="cart-badge" id="wishlistBadge"></span>
+        </a>
         <a href="cart.html" class="icon-btn ${page === "cart" ? "is-active" : ""}">
           ${icons.cart}
           <span class="cart-badge" id="cartBadge"></span>
@@ -48,6 +54,7 @@ function renderHeader() {
   });
 
   updateCartBadge();
+  updateWishlistBadge();
 }
 
 function renderFooter() {
@@ -78,6 +85,11 @@ function renderFooter() {
 
 // Product card
 
+export function heartButtonHTML(id) {
+  const active = isInWishlist(id) ? "is-active" : "";
+  return `<button class="heart-btn ${active}" data-wishlist="${id}">${icons.heart}</button>`;
+}
+
 export function productCardHTML(product) {
   const badge = product.badge ? `<span class="badge">${product.badge}</span>` : "";
 
@@ -92,6 +104,7 @@ export function productCardHTML(product) {
           <p class="card__price">${formatPrice(product.price)}</p>
         </div>
       </a>
+      ${heartButtonHTML(product.id)}
       <button class="btn btn--dark card__add" data-add-to-cart="${product.id}">Add to cart</button>
     </article>`;
 }
@@ -103,6 +116,32 @@ document.addEventListener("click", (event) => {
   const product = getProductById(Number(button.dataset.addToCart));
   addToCart(product.id);
   showToast(`${product.name} added to cart`);
+});
+
+// Wishlist hearts
+
+function updateHearts() {
+  document.querySelectorAll("[data-wishlist]").forEach((button) => {
+    button.classList.toggle("is-active", isInWishlist(Number(button.dataset.wishlist)));
+  });
+}
+
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-wishlist]");
+  if (!button) return;
+
+  const id = Number(button.dataset.wishlist);
+  toggleWishlist(id);
+  updateHearts();
+  showToast(`${getProductById(id).name} ${isInWishlist(id) ? "added to" : "removed from"} wishlist`);
+});
+
+// The Back button can show an old copy of the page, so refresh the counts and hearts
+window.addEventListener("pageshow", (event) => {
+  if (!event.persisted) return;
+  updateCartBadge();
+  updateWishlistBadge();
+  updateHearts();
 });
 
 // Toast message
