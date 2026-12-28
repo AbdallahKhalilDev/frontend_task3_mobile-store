@@ -76,6 +76,7 @@ function renderFooter() {
         <h4>Help</h4>
         <ul>
           <li><a href="cart.html">Your cart</a></li>
+          <li><a href="wishlist.html">Your wishlist</a></li>
           <li><a href="contact.html">Contact us</a></li>
         </ul>
       </div>

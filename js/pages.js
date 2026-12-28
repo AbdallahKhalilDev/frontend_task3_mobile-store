@@ -9,7 +9,7 @@ import {
   getCartTotals,
   updateCartBadge,
 } from "./cart.js";
-import { updateWishlistBadge } from "./wishlist.js";
+import { getWishlist, updateWishlistBadge } from "./wishlist.js";
 import { icons, page, formatPrice, productCardHTML, heartButtonHTML, showToast } from "./ui.js";
 
 /* Home */
@@ -241,6 +241,34 @@ function showCart() {
 }
 
 
+// Wishlist
+
+function renderWishlist() {
+  const content = document.querySelector("#wishlistContent");
+  const saved = getWishlist().map((id) => getProductById(id));
+
+  if (saved.length === 0) {
+    content.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-state__icon">${icons.heart}</div>
+        <h2>Your wishlist is empty</h2>
+        <p>Tap the heart on a product to save it here.</p>
+        <a href="products.html" class="btn btn--accent">Browse products</a>
+      </div>`;
+    return;
+  }
+
+  content.innerHTML = `<div class="product-grid">${saved.map(productCardHTML).join("")}</div>`;
+}
+
+function showWishlist() {
+  document.addEventListener("click", (event) => {
+    if (event.target.closest("[data-wishlist]")) renderWishlist();
+  });
+
+  renderWishlist();
+}
+
 // Contact
 function showContact() {
   const form = document.querySelector("#contactForm");
@@ -291,6 +319,7 @@ async function start() {
   if (page === "products") showShop();
   if (page === "product") showProduct();
   if (page === "cart") showCart();
+  if (page === "wishlist") showWishlist();
 }
 
 start();
