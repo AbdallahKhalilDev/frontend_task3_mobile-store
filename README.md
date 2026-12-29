@@ -1,9 +1,11 @@
 # KhalilStore
-Part of Code Center Frontend training, Task 3
+Part of Code Center Frontend training, Tasks 3 and 4
 A mobile store website built with HTML, CSS and JavaScript
 Created by Abdallah M. R. Khalil
 
 **Live site:** https://abdallahkhalildev.github.io/frontend_task3_mobile-store/
+
+**Video will arrive soon**
 
 ## Pages
 
@@ -11,16 +13,34 @@ Created by Abdallah M. R. Khalil
 - Shop
 - Product details
 - Cart
+- Checkout
+- Wishlist
+- Register and login
 - Contact
 
 ## Features
 
-- Search products by name and filter them by category
+- Products are loaded from `db.json` with fetch, with loading and error messages
+- Search products by name, filter them by category and sort them by price
+- Save products in a wishlist
+- Register, login and logout
 - Add and remove products, and change the quantity
 - Total price is calculated automatically
-- The cart is saved in LocalStorage
-- Messages for adding a product, no search results and an empty cart
+- Shipping cost and a coupon: use `KHALIL10` for 10% off
+- Checkout with form validation, demo payment, order review and a success message
+- The cart, wishlist and accounts are saved in LocalStorage
+- Messages for adding a product, no search results, and an empty cart or wishlist
 - Responsive and mobile-first design
+
+## How to run
+
+The project needs a local server, so opening the HTML files directly will not work.
+
+1. Clone the repo and open the folder in VS Code
+2. Install the Live Server extension
+3. Right-click `index.html` and choose "Open with Live Server"
+
+**or by going to the  Live site at**  https://abdallahkhalildev.github.io/frontend_task3_mobile-store/
 
 ## Screenshots
 
@@ -28,3 +48,5 @@ Created by Abdallah M. R. Khalil
 ![Shop](screenshots/shop.png)
 ![Product details](screenshots/product.png)
 ![Cart](screenshots/cart.png)
+![Cart with a coupon](screenshots/cart-coupon.png)
+![Wishlist](screenshots/wishlist.png)
