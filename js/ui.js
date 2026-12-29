@@ -75,6 +75,15 @@ function renderHeader() {
   updateWishlistBadge();
 }
 
+// Close the mobile menu when clicking outside the header
+document.addEventListener("click", (event) => {
+  const header = document.querySelector("#siteHeader");
+  if (event.composedPath().includes(header)) return;
+
+  document.querySelector("#mainNav").classList.remove("is-open");
+  document.querySelector("#menuBtn").innerHTML = icons.menu;
+});
+
 function renderFooter() {
   const categoryLinks = categories
     .map((category) => `<li><a href="products.html?category=${category}">${category}</a></li>`)
