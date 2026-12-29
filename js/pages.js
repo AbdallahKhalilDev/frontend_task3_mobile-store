@@ -6,12 +6,26 @@ import {
   addToCart,
   changeQty,
   removeFromCart,
-  getCartTotals,
+  getCoupon,
+  applyCoupon,
+  removeCoupon,
   updateCartBadge,
 } from "./cart.js";
 import { getWishlist, updateWishlistBadge } from "./wishlist.js";
 import { findUser, register, login, getCurrentUser } from "./auth.js";
-import { icons, page, formatPrice, productCardHTML, heartButtonHTML, showToast, goTo } from "./ui.js";
+import { showCheckout } from "./checkout.js";
+import {
+  icons,
+  page,
+  formatPrice,
+  productCardHTML,
+  heartButtonHTML,
+  totalsHTML,
+  showErrors,
+  isEmail,
+  showToast,
+  goTo,
+} from "./ui.js";
 
 /* Home */
 
@@ -178,6 +192,24 @@ function cartItemHTML(item) {
     </li>`;
 }
 
+function couponHTML() {
+  const coupon = getCoupon();
+
+  if (coupon) {
+    return `
+      <div class="summary__row coupon-applied">
+        <span><strong>${coupon.code}</strong> (${coupon.percent}% off)</span>
+        <button class="text-btn" data-action="removeCoupon">Remove</button>
+      </div>`;
+  }
+
+  return `
+    <form class="coupon">
+      <input type="text" name="code" placeholder="Coupon code" autocomplete="off" />
+      <button class="btn btn--dark">Apply</button>
+    </form>`;
+}
+
 function renderCart() {
   const cartContent = document.querySelector("#cartContent");
   const cart = getCart();
@@ -193,30 +225,24 @@ function renderCart() {
     return;
   }
 
-  const { subtotal, shipping, total } = getCartTotals();
-  const shippingNote =
-    shipping > 0
-      ? `<p class="summary__note">Add ${formatPrice(FREE_SHIPPING_FROM - subtotal)} more for free shipping.</p>`
-      : "";
-
   cartContent.innerHTML = `
     <div class="cart-layout">
       <ul class="cart-list">${cart.map(cartItemHTML).join("")}</ul>
 
       <aside class="summary">
         <h2>Order summary</h2>
-        <div class="summary__row"><span>Subtotal</span><span>${formatPrice(subtotal)}</span></div>
-        <div class="summary__row"><span>Shipping</span><span>${shipping === 0 ? "Free" : formatPrice(shipping)}</span></div>
-        ${shippingNote}
-        <div class="summary__row summary__total"><span>Total</span><span>${formatPrice(total)}</span></div>
-        <button class="btn btn--accent btn--full" data-action="checkout">Checkout</button>
+        ${couponHTML()}
+        ${totalsHTML()}
+        <a href="checkout.html" class="btn btn--accent btn--full">Checkout</a>
         <button class="btn btn--ghost btn--full" data-action="clear">Clear cart</button>
       </aside>
     </div>`;
 }
 
 function showCart() {
-  document.querySelector("#cartContent").addEventListener("click", (event) => {
+  const cartContent = document.querySelector("#cartContent");
+
+  cartContent.addEventListener("click", (event) => {
     const button = event.target.closest("[data-action]");
     if (!button) return;
 
@@ -233,14 +259,32 @@ function showCart() {
       saveCart([]);
       showToast("Cart cleared");
     }
-    if (action === "checkout") showToast("Checkout is not available in this demo");
+    if (action === "removeCoupon") {
+      removeCoupon();
+      showToast("Coupon removed");
+    }
 
     renderCart();
   });
 
+  cartContent.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const code = event.target.elements.code.value;
+
+    if (!code.trim()) return showToast("Enter a coupon code", "error");
+    if (!applyCoupon(code)) return showToast("This coupon code is not valid", "error");
+
+    showToast(`Coupon applied: ${getCoupon().percent}% off`);
+    renderCart();
+  });
+
+  // Coming back with the Back button can show old items
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) renderCart();
+  });
+
   renderCart();
 }
-
 
 // Wishlist
 
@@ -271,18 +315,6 @@ function showWishlist() {
 }
 
 // Register & login
-
-function showErrors(form, errors) {
-  form.querySelectorAll(".field").forEach((field) => {
-    const message = errors[field.querySelector("input").name] || "";
-    field.querySelector(".field__error").textContent = message;
-    field.classList.toggle("has-error", message !== "");
-  });
-}
-
-function isEmail(text) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text.trim());
-}
 
 function showRegister() {
   if (getCurrentUser()) return location.replace("index.html");
@@ -384,6 +416,7 @@ async function start() {
   if (page === "products") showShop();
   if (page === "product") showProduct();
   if (page === "cart") showCart();
+  if (page === "checkout") showCheckout();
   if (page === "wishlist") showWishlist();
 }
 

@@ -1,5 +1,5 @@
 import { categories, getProductById } from "./data.js";
-import { addToCart, updateCartBadge } from "./cart.js";
+import { FREE_SHIPPING_FROM, addToCart, getCartTotals, updateCartBadge } from "./cart.js";
 import { isInWishlist, toggleWishlist, updateWishlistBadge } from "./wishlist.js";
 import { getCurrentUser, logout } from "./auth.js";
 
@@ -23,6 +23,7 @@ export function formatPrice(amount) {
 function renderHeader() {
   const isShop = page === "products" || page === "product";
   const isAuth = page === "login" || page === "register";
+  const isCart = page === "cart" || page === "checkout";
   const user = getCurrentUser();
 
   const accountLinks = user
@@ -46,7 +47,7 @@ function renderHeader() {
           ${icons.heart}
           <span class="cart-badge" id="wishlistBadge"></span>
         </a>
-        <a href="cart.html" class="icon-btn ${page === "cart" ? "is-active" : ""}">
+        <a href="cart.html" class="icon-btn ${isCart ? "is-active" : ""}">
           ${icons.cart}
           <span class="cart-badge" id="cartBadge"></span>
         </a>
@@ -161,14 +162,50 @@ window.addEventListener("pageshow", (event) => {
   updateHearts();
 });
 
+// Order totals, used in the cart and the checkout
+
+export function totalsHTML() {
+  const { subtotal, discount, shipping, total } = getCartTotals();
+  const discountRow =
+    discount > 0
+      ? `<div class="summary__row summary__discount"><span>Discount</span><span>−${formatPrice(discount)}</span></div>`
+      : "";
+  const shippingNote =
+    shipping > 0
+      ? `<p class="summary__note">Add ${formatPrice(FREE_SHIPPING_FROM - subtotal)} more for free shipping.</p>`
+      : "";
+
+  return `
+    <div class="summary__row"><span>Subtotal</span><span>${formatPrice(subtotal)}</span></div>
+    ${discountRow}
+    <div class="summary__row"><span>Shipping</span><span>${shipping === 0 ? "Free" : formatPrice(shipping)}</span></div>
+    ${shippingNote}
+    <div class="summary__row summary__total"><span>Total</span><span>${formatPrice(total)}</span></div>`;
+}
+
+// Forms
+
+export function showErrors(form, errors) {
+  form.querySelectorAll(".field").forEach((field) => {
+    const message = errors[field.querySelector("input").name] || "";
+    field.querySelector(".field__error").textContent = message;
+    field.classList.toggle("has-error", message !== "");
+  });
+}
+
+export function isEmail(text) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text.trim());
+}
+
 // Toast message
 
 let toastTimer;
 
-export function showToast(message) {
+export function showToast(message, type = "success") {
   const toast = document.querySelector("#toast");
-  toast.innerHTML = icons.check;
+  toast.innerHTML = type === "error" ? icons.close : icons.check;
   toast.append(message);
+  toast.classList.toggle("toast--error", type === "error");
   toast.classList.add("is-visible");
 
   clearTimeout(toastTimer);

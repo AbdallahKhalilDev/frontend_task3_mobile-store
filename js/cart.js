@@ -1,6 +1,8 @@
 import { getProductById } from "./data.js";
 
 const CART_KEY = "khalilstore-cart";
+const COUPON_KEY = "khalilstore-coupon";
+const COUPON = { code: "KHALIL10", percent: 10 };
 export const FREE_SHIPPING_FROM = 100;
 const SHIPPING_PRICE = 9.99;
 
@@ -12,6 +14,7 @@ export function getCart() {
 
 export function saveCart(cart) {
   localStorage.setItem(CART_KEY, JSON.stringify(cart));
+  if (cart.length === 0) removeCoupon();
   updateCartBadge();
 }
 
@@ -50,8 +53,27 @@ export function updateCartBadge() {
   badge.hidden = count === 0;
 }
 
+// Coupon
+
+export function getCoupon() {
+  return localStorage.getItem(COUPON_KEY) === COUPON.code ? COUPON : null;
+}
+
+export function applyCoupon(code) {
+  if (code.trim().toUpperCase() !== COUPON.code) return false;
+
+  localStorage.setItem(COUPON_KEY, COUPON.code);
+  return true;
+}
+
+export function removeCoupon() {
+  localStorage.removeItem(COUPON_KEY);
+}
+
 export function getCartTotals() {
   const subtotal = getCart().reduce((sum, item) => sum + getProductById(item.id).price * item.qty, 0);
+  const percent = getCoupon() ? getCoupon().percent : 0;
+  const discount = Math.round(subtotal * percent) / 100;
   const shipping = subtotal >= FREE_SHIPPING_FROM ? 0 : SHIPPING_PRICE;
-  return { subtotal, shipping, total: subtotal + shipping };
+  return { subtotal, discount, shipping, total: subtotal - discount + shipping };
 }
