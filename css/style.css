@@ -278,10 +278,30 @@ svg {
   display: flex;
 }
 
-.nav a {
+.nav a,
+.nav button,
+.nav__user {
   padding: 0.8rem 0.5rem;
   font-weight: 500;
   border-radius: var(--radius-sm);
+}
+
+.nav button {
+  border: none;
+  background: transparent;
+  text-align: left;
+}
+
+.nav button:hover {
+  color: var(--danger);
+}
+
+.nav__user {
+  max-width: 9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-soft);
 }
 
 .nav a.is-active {
@@ -905,6 +925,44 @@ svg {
   text-align: center;
 }
 
+.field__error,
+.form__error {
+  color: var(--danger);
+  font-size: 0.88rem;
+}
+
+.form__error:not(:empty) {
+  margin-bottom: 1rem;
+}
+
+.field.has-error input {
+  border-color: var(--danger);
+}
+
+/* Register & login */
+.auth {
+  max-width: 460px;
+}
+
+.auth h1 {
+  font-size: var(--fs-h1);
+}
+
+.auth__intro {
+  color: var(--ink-soft);
+  margin: 0.5rem 0 1.5rem;
+}
+
+.auth__switch {
+  margin-top: 1.25rem;
+  text-align: center;
+}
+
+.auth__switch a {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
 /* Footer */
 .site-footer {
   background: var(--ink);
@@ -1028,7 +1086,9 @@ svg {
     background: none;
   }
 
-  .nav a {
+  .nav a,
+  .nav button,
+  .nav__user {
     padding: 0.5rem 0.9rem;
   }
 

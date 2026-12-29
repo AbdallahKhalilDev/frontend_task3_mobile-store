@@ -1,6 +1,7 @@
 import { categories, getProductById } from "./data.js";
 import { addToCart, updateCartBadge } from "./cart.js";
 import { isInWishlist, toggleWishlist, updateWishlistBadge } from "./wishlist.js";
+import { getCurrentUser, logout } from "./auth.js";
 
 export const icons = {
   cart: '<svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>',
@@ -21,6 +22,13 @@ export function formatPrice(amount) {
 
 function renderHeader() {
   const isShop = page === "products" || page === "product";
+  const isAuth = page === "login" || page === "register";
+  const user = getCurrentUser();
+
+  const accountLinks = user
+    ? `<span class="nav__user" id="userName"></span>
+        <button id="logoutBtn">Logout</button>`
+    : `<a href="login.html" class="${isAuth ? "is-active" : ""}">Login</a>`;
 
   document.querySelector("#siteHeader").innerHTML = `
     <div class="container header__inner">
@@ -30,6 +38,7 @@ function renderHeader() {
         <a href="index.html" class="${page === "home" ? "is-active" : ""}">Home</a>
         <a href="products.html" class="${isShop ? "is-active" : ""}">Shop</a>
         <a href="contact.html" class="${page === "contact" ? "is-active" : ""}">Contact</a>
+        ${accountLinks}
       </nav>
 
       <div class="header__actions">
@@ -52,6 +61,14 @@ function renderHeader() {
     const isOpen = nav.classList.toggle("is-open");
     menuBtn.innerHTML = isOpen ? icons.close : icons.menu;
   });
+
+  if (user) {
+    document.querySelector("#userName").textContent = `Hi, ${user.name.split(" ")[0]}`;
+    document.querySelector("#logoutBtn").addEventListener("click", () => {
+      logout();
+      goTo("index.html", "You are logged out");
+    });
+  }
 
   updateCartBadge();
   updateWishlistBadge();
@@ -137,11 +154,10 @@ document.addEventListener("click", (event) => {
   showToast(`${getProductById(id).name} ${isInWishlist(id) ? "added to" : "removed from"} wishlist`);
 });
 
-// The Back button can show an old copy of the page, so refresh the counts and hearts
+// The Back button can show an old copy of the page, so refresh the header and hearts
 window.addEventListener("pageshow", (event) => {
   if (!event.persisted) return;
-  updateCartBadge();
-  updateWishlistBadge();
+  renderHeader();
   updateHearts();
 });
 
@@ -151,12 +167,28 @@ let toastTimer;
 
 export function showToast(message) {
   const toast = document.querySelector("#toast");
-  toast.innerHTML = icons.check + message;
+  toast.innerHTML = icons.check;
+  toast.append(message);
   toast.classList.add("is-visible");
 
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2500);
 }
 
+// Open another page and show the message there
+export function goTo(url, message) {
+  sessionStorage.setItem("khalilstore-message", message);
+  location.replace(url);
+}
+
+function showSavedMessage() {
+  const message = sessionStorage.getItem("khalilstore-message");
+  if (!message) return;
+
+  sessionStorage.removeItem("khalilstore-message");
+  showToast(message);
+}
+
 renderHeader();
 renderFooter();
+showSavedMessage();

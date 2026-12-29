@@ -10,7 +10,8 @@ import {
   updateCartBadge,
 } from "./cart.js";
 import { getWishlist, updateWishlistBadge } from "./wishlist.js";
-import { icons, page, formatPrice, productCardHTML, heartButtonHTML, showToast } from "./ui.js";
+import { findUser, register, login, getCurrentUser } from "./auth.js";
+import { icons, page, formatPrice, productCardHTML, heartButtonHTML, showToast, goTo } from "./ui.js";
 
 /* Home */
 
@@ -269,6 +270,68 @@ function showWishlist() {
   renderWishlist();
 }
 
+// Register & login
+
+function showErrors(form, errors) {
+  form.querySelectorAll(".field").forEach((field) => {
+    const message = errors[field.querySelector("input").name] || "";
+    field.querySelector(".field__error").textContent = message;
+    field.classList.toggle("has-error", message !== "");
+  });
+}
+
+function isEmail(text) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text.trim());
+}
+
+function showRegister() {
+  if (getCurrentUser()) return location.replace("index.html");
+  const form = document.querySelector("#registerForm");
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const { name, email, password, confirmPassword } = Object.fromEntries(new FormData(form));
+    const errors = {};
+
+    if (name.trim().length < 2) errors.name = "Enter your name";
+    if (!isEmail(email)) errors.email = "Enter a valid email, e.g. name@example.com";
+    else if (findUser(email)) errors.email = "This email already has an account";
+    if (password.length < 6) errors.password = "Use at least 6 characters";
+    if (confirmPassword !== password) errors.confirmPassword = "The passwords don't match";
+
+    showErrors(form, errors);
+    if (Object.keys(errors).length > 0) return;
+
+    register(name, email, password);
+    goTo("index.html", `Welcome, ${name.trim()}!`);
+  });
+}
+
+function showLogin() {
+  if (getCurrentUser()) return location.replace("index.html");
+  const form = document.querySelector("#loginForm");
+  const loginError = document.querySelector("#loginError");
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const { email, password } = Object.fromEntries(new FormData(form));
+    const errors = {};
+
+    if (!isEmail(email)) errors.email = "Enter a valid email, e.g. name@example.com";
+    if (!password) errors.password = "Enter your password";
+
+    showErrors(form, errors);
+    loginError.textContent = "";
+    if (Object.keys(errors).length > 0) return;
+
+    if (login(email, password)) {
+      goTo("index.html", `Welcome back, ${getCurrentUser().name}!`);
+    } else {
+      loginError.textContent = "Wrong email or password";
+    }
+  });
+}
+
 // Contact
 function showContact() {
   const form = document.querySelector("#contactForm");
@@ -303,6 +366,8 @@ function showLoadError() {
 
 async function start() {
   if (page === "contact") showContact();
+  if (page === "register") showRegister();
+  if (page === "login") showLogin();
 
   try {
     await loadProducts();
