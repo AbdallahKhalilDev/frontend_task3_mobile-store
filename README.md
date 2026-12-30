@@ -5,7 +5,7 @@ Created by Abdallah M. R. Khalil
 
 **Live site:** https://abdallahkhalildev.github.io/frontend_task3_mobile-store/
 
-**Video will arrive soon**
+**Page Tour Video:** https://drive.google.com/file/d/1NSpBjkO2BX9vsGrKkDqWcD0hwuCCVTSM/view?usp=sharing
 
 ## Pages
 
