@@ -5,6 +5,7 @@
       "name": "iPhone 18 pro max",
       "category": "Phones",
       "price": 1399,
+      "stock": 12,
       "badge": "New",
       "image": "images/iphone-18-pro-finish-select-202609-6-9inch-silver.webp",
       "description": "Our flagship phone with a bright 6.9\" display, a triple camera and all-day battery life.",
@@ -20,6 +21,7 @@
       "name": "Samsung Galaxy S26",
       "category": "Phones",
       "price": 800,
+      "stock": 18,
       "badge": "",
       "image": "images/galaxy-s26.webp",
       "description": "Flagship performance in a smaller, lighter body.",
@@ -35,6 +37,7 @@
       "name": "OnePlus Nord 6",
       "category": "Phones",
       "price": 399,
+      "stock": 25,
       "badge": "",
       "image": "images/oneplus-nord6.webp",
       "description": "A great all-rounder with a powerful chip and fast charging.",
@@ -50,6 +53,7 @@
       "name": "Galaxy A37",
       "category": "Phones",
       "price": 299,
+      "stock": 3,
       "badge": "Best value",
       "image": "images/galaxy-a37.webp",
       "description": "Everything you need, at a price you'll love.",
@@ -65,6 +69,7 @@
       "name": "iPhone Duo",
       "category": "Phones",
       "price": 1699,
+      "stock": 6,
       "badge": "New",
       "image": "images/iphone-duo.webp",
       "description": "A phone that opens into a tablet. Work and play on one big screen.",
@@ -80,6 +85,7 @@
       "name": "Tab S12+",
       "category": "Tablets",
       "price": 949,
+      "stock": 9,
       "badge": "",
       "image": "images/Tab_s12plus.webp",
       "description": "An 11\" tablet for notes, movies and light work. Pen support included.",
@@ -95,6 +101,7 @@
       "name": "iPad Mini",
       "category": "Tablets",
       "price": 549,
+      "stock": 0,
       "badge": "",
       "image": "images/ipad-mini.jpeg",
       "description": "A small, light tablet that fits in any bag.",
@@ -110,6 +117,7 @@
       "name": "Apple Watch 12",
       "category": "Watches",
       "price": 399,
+      "stock": 14,
       "badge": "",
       "image": "images/watch-s12.jpeg",
       "description": "Track your health, workouts and notifications right from your wrist.",
@@ -125,6 +133,7 @@
       "name": "Pixel Watch 4",
       "category": "Watches",
       "price": 199,
+      "stock": 2,
       "badge": "",
       "image": "images/pixel-watch4.png",
       "description": "The essential smartwatch features for a lower price.",
@@ -140,6 +149,7 @@
       "name": "AirPods Pro gen3",
       "category": "Accessories",
       "price": 250,
+      "stock": 30,
       "badge": "",
       "image": "images/airpods-pro-3.jpeg",
       "description": "Wireless earbuds with noise cancelling and a pocket-size case.",
@@ -155,6 +165,7 @@
       "name": "Anker 65W FastCharge",
       "category": "Accessories",
       "price": 29,
+      "stock": 45,
       "badge": "",
       "image": "images/anker_charger.avif",
       "description": "One small charger for your phone, tablet and laptop.",
@@ -170,6 +181,7 @@
       "name": "Torras Case",
       "category": "Accessories",
       "price": 25,
+      "stock": 4,
       "badge": "",
       "image": "images/torras_case.avif",
       "description": "A slim case that protects your phone from drops and scratches.",
@@ -179,6 +191,470 @@
         "Built-in magnets",
         "iPhone 18 pro max"
       ]
+    }
+  ],
+  "orders": [
+    {
+      "id": 1,
+      "date": "2026-07-08T10:15:00.000Z",
+      "status": "Delivered",
+      "name": "Omar Haddad",
+      "email": "omar@example.com",
+      "phone": "0590000001",
+      "city": "Gaza",
+      "address": "Rimal Street",
+      "payment": "cash",
+      "items": [
+        {
+          "id": 4,
+          "name": "Galaxy A37",
+          "price": 299,
+          "qty": 1
+        },
+        {
+          "id": 12,
+          "name": "Torras Case",
+          "price": 25,
+          "qty": 1
+        }
+      ],
+      "subtotal": 324,
+      "discount": 0,
+      "shipping": 0,
+      "total": 324
+    },
+    {
+      "id": 2,
+      "date": "2026-07-21T16:40:00.000Z",
+      "status": "Delivered",
+      "name": "Ali Saleh",
+      "email": "ali@example.com",
+      "phone": "0590000002",
+      "city": "Nusairat",
+      "address": "Main Street",
+      "payment": "card",
+      "items": [
+        {
+          "id": 10,
+          "name": "AirPods Pro gen3",
+          "price": 250,
+          "qty": 1
+        }
+      ],
+      "subtotal": 250,
+      "discount": 0,
+      "shipping": 0,
+      "total": 250
+    },
+    {
+      "id": 3,
+      "date": "2026-08-05T12:05:00.000Z",
+      "status": "Delivered",
+      "name": "Sami Nasser",
+      "email": "sami@example.com",
+      "phone": "0590000003",
+      "city": "Dier Al-Balah",
+      "address": "Berka Street",
+      "payment": "cash",
+      "items": [
+        {
+          "id": 3,
+          "name": "OnePlus Nord 6",
+          "price": 399,
+          "qty": 1
+        },
+        {
+          "id": 11,
+          "name": "Anker 65W FastCharge",
+          "price": 29,
+          "qty": 1
+        }
+      ],
+      "subtotal": 428,
+      "discount": 0,
+      "shipping": 0,
+      "total": 428
+    },
+    {
+      "id": 4,
+      "date": "2026-08-19T18:30:00.000Z",
+      "status": "Delivered",
+      "name": "Maya Khoury",
+      "email": "maya@example.com",
+      "phone": "0590000004",
+      "city": "Rimal",
+      "address": "University Street",
+      "payment": "card",
+      "items": [
+        {
+          "id": 7,
+          "name": "iPad Mini",
+          "price": 549,
+          "qty": 1
+        }
+      ],
+      "subtotal": 549,
+      "discount": 54.9,
+      "shipping": 0,
+      "total": 494.1
+    },
+    {
+      "id": 5,
+      "date": "2026-09-03T09:20:00.000Z",
+      "status": "Cancelled",
+      "name": "Nour Hassan",
+      "email": "nour@example.com",
+      "phone": "0590000006",
+      "city": "Rafah",
+      "address": "Main Street",
+      "payment": "cash",
+      "items": [
+        {
+          "id": 12,
+          "name": "Torras Case",
+          "price": 25,
+          "qty": 2
+        }
+      ],
+      "subtotal": 50,
+      "discount": 0,
+      "shipping": 9.99,
+      "total": 59.99
+    },
+    {
+      "id": 6,
+      "date": "2026-09-17T14:55:00.000Z",
+      "status": "Delivered",
+      "name": "Yousef Ali",
+      "email": "yousef@example.com",
+      "phone": "0590000005",
+      "city": "Nusairat",
+      "address": "Zohoor Street",
+      "payment": "card",
+      "items": [
+        {
+          "id": 1,
+          "name": "iPhone 18 pro max",
+          "price": 1399,
+          "qty": 1
+        }
+      ],
+      "subtotal": 1399,
+      "discount": 0,
+      "shipping": 0,
+      "total": 1399
+    },
+    {
+      "id": 7,
+      "date": "2026-10-06T11:10:00.000Z",
+      "status": "Delivered",
+      "name": "Omar Haddad",
+      "email": "omar@example.com",
+      "phone": "0590000001",
+      "city": "Gaza",
+      "address": "Rimal Street",
+      "payment": "card",
+      "items": [
+        {
+          "id": 8,
+          "name": "Apple Watch 12",
+          "price": 399,
+          "qty": 1
+        },
+        {
+          "id": 10,
+          "name": "AirPods Pro gen3",
+          "price": 250,
+          "qty": 1
+        }
+      ],
+      "subtotal": 649,
+      "discount": 0,
+      "shipping": 0,
+      "total": 649
+    },
+    {
+      "id": 8,
+      "date": "2026-10-24T20:25:00.000Z",
+      "status": "Delivered",
+      "name": "Ali Saleh",
+      "email": "ali@example.com",
+      "phone": "0590000002",
+      "city": "Nusairat",
+      "address": "Main Street",
+      "payment": "cash",
+      "items": [
+        {
+          "id": 2,
+          "name": "Samsung Galaxy S26",
+          "price": 800,
+          "qty": 1
+        }
+      ],
+      "subtotal": 800,
+      "discount": 0,
+      "shipping": 0,
+      "total": 800
+    },
+    {
+      "id": 9,
+      "date": "2026-11-09T13:35:00.000Z",
+      "status": "Delivered",
+      "name": "Maya Khoury",
+      "email": "maya@example.com",
+      "phone": "0590000004",
+      "city": "Rimal",
+      "address": "University Street",
+      "payment": "card",
+      "items": [
+        {
+          "id": 6,
+          "name": "Tab S12+",
+          "price": 949,
+          "qty": 1
+        }
+      ],
+      "subtotal": 949,
+      "discount": 94.9,
+      "shipping": 0,
+      "total": 854.1
+    },
+    {
+      "id": 10,
+      "date": "2026-11-27T17:45:00.000Z",
+      "status": "Delivered",
+      "name": "Sami Nasser",
+      "email": "sami@example.com",
+      "phone": "0590000003",
+      "city": "Dier Al-Balah",
+      "address": "Berka Street",
+      "payment": "card",
+      "items": [
+        {
+          "id": 5,
+          "name": "iPhone Duo",
+          "price": 1699,
+          "qty": 1
+        },
+        {
+          "id": 12,
+          "name": "Torras Case",
+          "price": 25,
+          "qty": 1
+        }
+      ],
+      "subtotal": 1724,
+      "discount": 0,
+      "shipping": 0,
+      "total": 1724
+    },
+    {
+      "id": 11,
+      "date": "2026-12-04T10:50:00.000Z",
+      "status": "Delivered",
+      "name": "Yousef Ali",
+      "email": "yousef@example.com",
+      "phone": "0590000005",
+      "city": "Nusairat",
+      "address": "Zohoor Street",
+      "payment": "cash",
+      "items": [
+        {
+          "id": 9,
+          "name": "Pixel Watch 4",
+          "price": 199,
+          "qty": 2
+        }
+      ],
+      "subtotal": 398,
+      "discount": 0,
+      "shipping": 0,
+      "total": 398
+    },
+    {
+      "id": 12,
+      "date": "2026-12-13T15:15:00.000Z",
+      "status": "Delivered",
+      "name": "Nour Hassan",
+      "email": "nour@example.com",
+      "phone": "0590000006",
+      "city": "Rafah",
+      "address": "Main Street",
+      "payment": "card",
+      "items": [
+        {
+          "id": 1,
+          "name": "iPhone 18 pro max",
+          "price": 1399,
+          "qty": 1
+        },
+        {
+          "id": 11,
+          "name": "Anker 65W FastCharge",
+          "price": 29,
+          "qty": 1
+        }
+      ],
+      "subtotal": 1428,
+      "discount": 0,
+      "shipping": 0,
+      "total": 1428
+    },
+    {
+      "id": 13,
+      "date": "2026-12-25T12:30:00.000Z",
+      "status": "Delivered",
+      "name": "Omar Haddad",
+      "email": "omar@example.com",
+      "phone": "0590000001",
+      "city": "Gaza",
+      "address": "Rimal Street",
+      "payment": "cash",
+      "items": [
+        {
+          "id": 11,
+          "name": "Anker 65W FastCharge",
+          "price": 29,
+          "qty": 2
+        }
+      ],
+      "subtotal": 58,
+      "discount": 0,
+      "shipping": 9.99,
+      "total": 67.99
+    },
+    {
+      "id": 14,
+      "date": "2026-12-26T19:05:00.000Z",
+      "status": "Cancelled",
+      "name": "Maya Khoury",
+      "email": "maya@example.com",
+      "phone": "0590000004",
+      "city": "Rimal",
+      "address": "University Street",
+      "payment": "card",
+      "items": [
+        {
+          "id": 3,
+          "name": "OnePlus Nord 6",
+          "price": 399,
+          "qty": 1
+        }
+      ],
+      "subtotal": 399,
+      "discount": 0,
+      "shipping": 0,
+      "total": 399
+    },
+    {
+      "id": 15,
+      "date": "2026-12-27T09:40:00.000Z",
+      "status": "Processing",
+      "name": "Ali Saleh",
+      "email": "ali@example.com",
+      "phone": "0590000002",
+      "city": "Nusairat",
+      "address": "Main Street",
+      "payment": "card",
+      "items": [
+        {
+          "id": 8,
+          "name": "Apple Watch 12",
+          "price": 399,
+          "qty": 1
+        },
+        {
+          "id": 12,
+          "name": "Torras Case",
+          "price": 25,
+          "qty": 1
+        }
+      ],
+      "subtotal": 424,
+      "discount": 42.4,
+      "shipping": 0,
+      "total": 381.6
+    },
+    {
+      "id": 16,
+      "date": "2026-12-28T16:20:00.000Z",
+      "status": "Processing",
+      "name": "Sami Nasser",
+      "email": "sami@example.com",
+      "phone": "0590000003",
+      "city": "Dier Al-Balah",
+      "address": "Berka Street",
+      "payment": "cash",
+      "items": [
+        {
+          "id": 2,
+          "name": "Samsung Galaxy S26",
+          "price": 800,
+          "qty": 1
+        },
+        {
+          "id": 10,
+          "name": "AirPods Pro gen3",
+          "price": 250,
+          "qty": 1
+        }
+      ],
+      "subtotal": 1050,
+      "discount": 0,
+      "shipping": 0,
+      "total": 1050
+    },
+    {
+      "id": 17,
+      "date": "2026-12-29T11:55:00.000Z",
+      "status": "Pending",
+      "name": "Nour Hassan",
+      "email": "nour@example.com",
+      "phone": "0590000006",
+      "city": "Rafah",
+      "address": "Main Street",
+      "payment": "cash",
+      "items": [
+        {
+          "id": 12,
+          "name": "Torras Case",
+          "price": 25,
+          "qty": 1
+        }
+      ],
+      "subtotal": 25,
+      "discount": 0,
+      "shipping": 9.99,
+      "total": 34.99
+    },
+    {
+      "id": 18,
+      "date": "2026-12-30T18:10:00.000Z",
+      "status": "Pending",
+      "name": "Yousef Ali",
+      "email": "yousef@example.com",
+      "phone": "0590000005",
+      "city": "Nusairat",
+      "address": "Zohoor Street",
+      "payment": "card",
+      "items": [
+        {
+          "id": 6,
+          "name": "Tab S12+",
+          "price": 949,
+          "qty": 1
+        },
+        {
+          "id": 11,
+          "name": "Anker 65W FastCharge",
+          "price": 29,
+          "qty": 1
+        }
+      ],
+      "subtotal": 978,
+      "discount": 0,
+      "shipping": 0,
+      "total": 978
     }
   ]
 }
